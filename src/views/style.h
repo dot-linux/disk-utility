@@ -63,24 +63,24 @@ inline constexpr double infoTwoColumnWidth = 520;
 // Colours that follow the theme.
 namespace palette {
 
-cutefish::ui::Color text();
-cutefish::ui::Color muted();
-cutefish::ui::Color faint();
-cutefish::ui::Color hairline();
-cutefish::ui::Color hoverFill();
-cutefish::ui::Color pressFill();
-cutefish::ui::Color accent();
+dot::ui::Color text();
+dot::ui::Color muted();
+dot::ui::Color faint();
+dot::ui::Color hairline();
+dot::ui::Color hoverFill();
+dot::ui::Color pressFill();
+dot::ui::Color accent();
 // Text and glyphs on an accent fill.
-cutefish::ui::Color onAccent();
+dot::ui::Color onAccent();
 // The detail pane's background, under its cards.
-cutefish::ui::Color page();
-cutefish::ui::Color card();
+dot::ui::Color page();
+dot::ui::Color card();
 // The usage bar: what is free, and what the filesystem keeps for itself.
-cutefish::ui::Color freeSpace();
-cutefish::ui::Color otherSpace();
+dot::ui::Color freeSpace();
+dot::ui::Color otherSpace();
 // The partitions of a disk on its usage bar, in order, round again past
 // the last.
-cutefish::ui::Color partition(size_t index);
+dot::ui::Color partition(size_t index);
 
 } // namespace palette
 

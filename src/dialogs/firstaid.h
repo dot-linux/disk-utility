@@ -15,7 +15,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::ui {
+namespace dot::ui {
 class ConfirmDialog;
 class DialogWindow;
 class Label;
@@ -127,16 +127,16 @@ private:
     std::string m_disk;
     udisks::Operations::Hold m_hold;
 
-    std::unique_ptr<cutefish::ui::ConfirmDialog> m_confirm;
+    std::unique_ptr<dot::ui::ConfirmDialog> m_confirm;
     std::unique_ptr<IdentityGuard> m_confirmGuard;
-    std::unique_ptr<cutefish::ui::DialogWindow> m_dialog;
-    cutefish::ui::Label* m_status = nullptr;
-    cutefish::ui::ProgressBar* m_progress = nullptr;
-    cutefish::ui::View* m_details = nullptr;
-    cutefish::ui::TextArea* m_logView = nullptr;
+    std::unique_ptr<dot::ui::DialogWindow> m_dialog;
+    dot::ui::Label* m_status = nullptr;
+    dot::ui::ProgressBar* m_progress = nullptr;
+    dot::ui::View* m_details = nullptr;
+    dot::ui::TextArea* m_logView = nullptr;
     Disclosure* m_disclosure = nullptr;
     bool m_detailsShown = false;
-    std::vector<cutefish::base::Subscription> m_subscriptions;
+    std::vector<dot::base::Subscription> m_subscriptions;
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
 };
 

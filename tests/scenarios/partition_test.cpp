@@ -22,10 +22,10 @@
 
 #include <sys/sysmacros.h>
 
-using namespace cutefish::ui;
+using namespace dot::ui;
 using namespace udisks::fake;
-using cutefish::base::dbus::Variant;
-using cutefish::base::dbus::VariantMap;
+using dot::base::dbus::Variant;
+using dot::base::dbus::VariantMap;
 
 static constexpr uint64_t kGB = 1000 * 1000 * 1000;
 

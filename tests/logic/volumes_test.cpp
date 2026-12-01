@@ -24,8 +24,8 @@
 
 using namespace udisks;
 using namespace udisks::fake;
-using cutefish::base::dbus::Variant;
-using cutefish::base::dbus::VariantMap;
+using dot::base::dbus::Variant;
+using dot::base::dbus::VariantMap;
 
 namespace fs = std::filesystem;
 
@@ -67,7 +67,7 @@ protected:
         return {};
     }
 
-    cutefish::base::EventLoop loop;
+    dot::base::EventLoop loop;
     Model model;
     FakeBackend backend;
     Operations operations{model, backend};

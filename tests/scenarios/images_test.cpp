@@ -27,11 +27,11 @@
 #include <sys/sysmacros.h>
 #include <unistd.h>
 
-using namespace cutefish::ui;
+using namespace dot::ui;
 using namespace udisks;
 using namespace udisks::fake;
-using cutefish::base::dbus::ObjectPath;
-using cutefish::base::dbus::UnixFd;
+using dot::base::dbus::ObjectPath;
+using dot::base::dbus::UnixFd;
 using FileRequest = dialogs::DiskImages::FileRequest;
 
 static std::vector<std::string> methods(const std::vector<Call>& calls)

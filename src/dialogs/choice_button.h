@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::ui {
+namespace dot::ui {
 class Icon;
 class Label;
 class Menu;
@@ -21,7 +21,7 @@ namespace dialogs {
 // A card row's choice, as Settings draws one: the current item's text and a
 // chevron, no fill until the pointer is over it or its menu is open. Items
 // can be disabled, with why after their text in the menu.
-class ChoiceButton : public cutefish::ui::View
+class ChoiceButton : public dot::ui::View
 {
 public:
     struct Item
@@ -47,7 +47,7 @@ public:
     std::string currentText() const;
     bool isMenuOpen() const;
 
-    cutefish::ui::SizeF sizeHint() const override;
+    dot::ui::SizeF sizeHint() const override;
     bool acceptsPointer() const override { return true; }
     bool acceptsFocus() const override { return true; }
 
@@ -56,12 +56,12 @@ public:
 
 protected:
     void layout() override;
-    void paint(cutefish::ui::Painter& painter) override;
+    void paint(dot::ui::Painter& painter) override;
     void enabledChanged() override;
     void pointerEnter() override;
     void pointerLeave() override;
-    void pointerPress(const cutefish::ui::PointerEvent& event) override;
-    bool keyPress(const cutefish::ui::KeyEvent& event) override;
+    void pointerPress(const dot::ui::PointerEvent& event) override;
+    bool keyPress(const dot::ui::KeyEvent& event) override;
 
 private:
     void update();
@@ -69,9 +69,9 @@ private:
 
     std::vector<Item> m_items;
     int m_current = -1;
-    cutefish::ui::Label* m_label;
-    cutefish::ui::Icon* m_chevron;
-    std::unique_ptr<cutefish::ui::Menu> m_menu;
+    dot::ui::Label* m_label;
+    dot::ui::Icon* m_chevron;
+    std::unique_ptr<dot::ui::Menu> m_menu;
     bool m_hovered = false;
 };
 

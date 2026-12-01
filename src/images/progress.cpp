@@ -10,9 +10,9 @@
 #include <algorithm>
 #include <cmath>
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trn;
+using dot::i18n::format;
+using dot::i18n::tr;
+using dot::i18n::trn;
 
 namespace images {
 

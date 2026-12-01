@@ -108,7 +108,7 @@ TEST(VolumeFormatTest, Alignment)
 
 TEST(VolumeFormatTest, AvailabilityFollowsCanFormat)
 {
-    cutefish::base::EventLoop loop;
+    dot::base::EventLoop loop;
     Model model;
     loadSample(model);
     FakeBackend backend;

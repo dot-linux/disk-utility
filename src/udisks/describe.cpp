@@ -14,12 +14,12 @@
 
 #include <sys/statvfs.h>
 
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+using dot::i18n::format;
+using dot::i18n::tr;
 
 namespace udisks {
 
-using cutefish::base::Locale;
+using dot::base::Locale;
 
 std::string formatSize(uint64_t bytes, const Locale& locale)
 {
@@ -43,7 +43,7 @@ std::string formatSize(uint64_t bytes)
 // case, and the locale's own as formatSize() writes them.
 static uint64_t unitBytes(std::string_view unit, const Locale& locale)
 {
-    const std::string lower = cutefish::base::strings::toAsciiLower(unit);
+    const std::string lower = dot::base::strings::toAsciiLower(unit);
     if (lower == "b")
         return 1;
     uint64_t decimal = 1;
@@ -61,7 +61,7 @@ static uint64_t unitBytes(std::string_view unit, const Locale& locale)
     for (int power = 0; power <= 4; ++power, multiple *= 1000) {
         const std::string shown = locale.formattedDataSize(int64_t(multiple), 0, Locale::DataSizeFormat::Si);
         const size_t space = shown.find(' ');
-        if (space != std::string::npos && cutefish::base::strings::toAsciiLower(shown.substr(space + 1)) == lower)
+        if (space != std::string::npos && dot::base::strings::toAsciiLower(shown.substr(space + 1)) == lower)
             return multiple;
     }
     return 0;
@@ -95,7 +95,7 @@ std::optional<uint64_t> parseSize(std::string_view input, uint64_t multiple, con
     const std::string digits = asciiDigits(input, locale);
     const std::string point = locale.decimalPoint().empty() ? std::string(".") : locale.decimalPoint();
     const std::string group = locale.groupSeparator();
-    std::string_view text = cutefish::base::strings::trimmed(digits);
+    std::string_view text = dot::base::strings::trimmed(digits);
     size_t index = 0;
     unsigned __int128 whole = 0;
     unsigned __int128 fraction = 0;
@@ -130,7 +130,7 @@ std::optional<uint64_t> parseSize(std::string_view input, uint64_t multiple, con
     if (!any)
         return std::nullopt;
 
-    const std::string_view unit = cutefish::base::strings::trimmed(text.substr(index));
+    const std::string_view unit = dot::base::strings::trimmed(text.substr(index));
     const uint64_t bytesPerUnit = unit.empty() ? multiple : unitBytes(unit, locale);
     if (bytesPerUnit == 0)
         return std::nullopt;
@@ -207,7 +207,7 @@ std::string displayName(const Model& model, const Node& node)
             return std::filesystem::path(object->loop->backingFile).filename().string();
         const Object* drive = model.object(node.drive);
         if (drive && drive->drive) {
-            std::string name(cutefish::base::strings::trimmed(drive->drive->vendor + " " + drive->drive->model));
+            std::string name(dot::base::strings::trimmed(drive->drive->vendor + " " + drive->drive->model));
             if (!name.empty())
                 return name;
         }

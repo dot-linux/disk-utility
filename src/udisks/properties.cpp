@@ -19,11 +19,11 @@
 #include <cstdio>
 #include <utility>
 
-using cutefish::base::dbus::ObjectPath;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-using cutefish::i18n::trc;
-using cutefish::i18n::trNoop;
+using dot::base::dbus::ObjectPath;
+using dot::i18n::format;
+using dot::i18n::tr;
+using dot::i18n::trc;
+using dot::i18n::trNoop;
 
 namespace udisks {
 
@@ -31,12 +31,12 @@ static constexpr const char* kNothing = "—";
 
 std::string formatCount(uint64_t count)
 {
-    return cutefish::base::Locale::system().toString(int64_t(count));
+    return dot::base::Locale::system().toString(int64_t(count));
 }
 
 std::string formatBytes(uint64_t bytes)
 {
-    const std::string counted = format(cutefish::i18n::trn("{n} byte", "{n} bytes", bytes),
+    const std::string counted = format(dot::i18n::trn("{n} byte", "{n} bytes", bytes),
                                        {{"n", formatCount(bytes)}});
     if (bytes < 1000)
         return counted;
@@ -47,9 +47,9 @@ std::string formatDate(int64_t secondsSinceEpoch)
 {
     if (secondsSinceEpoch <= 0)
         return {};
-    const cutefish::base::Locale& locale = cutefish::base::Locale::system();
-    return locale.toString(cutefish::base::DateTime::fromSecondsSinceEpoch(secondsSinceEpoch),
-                           cutefish::base::Locale::FormatType::Short);
+    const dot::base::Locale& locale = dot::base::Locale::system();
+    return locale.toString(dot::base::DateTime::fromSecondsSinceEpoch(secondsSinceEpoch),
+                           dot::base::Locale::FormatType::Short);
 }
 
 struct NamedType
@@ -99,7 +99,7 @@ static constexpr NamedType kMbrTypes[] = {
 
 std::string partitionTypeName(const std::string& tableType, const std::string& type)
 {
-    std::string key = cutefish::base::strings::toAsciiLower(type);
+    std::string key = dot::base::strings::toAsciiLower(type);
     if (tableType == "dos") {
         // UDisks2 writes "0x7" as well as "0x07".
         if (key.size() == 3 && key.starts_with("0x"))
@@ -505,7 +505,7 @@ static std::string specific(const Model& model, const std::string& interface, co
     if (interface == interface::kPartition && name == "Flags")
         return partitionFlagsText(tableTypeOf(model, object), anyUnsigned(value));
     if (name == "HintEncryptionType") {
-        return cutefish::base::strings::toAsciiUpper(value.value<std::string>());
+        return dot::base::strings::toAsciiUpper(value.value<std::string>());
     }
     return generic(model, value);
 }
