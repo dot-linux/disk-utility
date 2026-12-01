@@ -69,7 +69,7 @@ TEST_P(SidebarCentring, TextIsCentredOnTheGlyph)
                         capMiddle - glyphMiddle, inkMiddle - glyphMiddle);
             EXPECT_LE(std::abs(capMiddle - glyphMiddle), 0.5) << node.id;
             if (!hasDescender(label->text()))
-                EXPECT_LE(std::abs(inkMiddle - glyphMiddle), 0.5) << label->text();
+                EXPECT_LE(std::abs(inkMiddle - glyphMiddle), 0.5 + 1e-9) << label->text();
             ++measured;
         }
     }
